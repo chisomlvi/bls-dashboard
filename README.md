@@ -1,5 +1,7 @@
 # U.S. Labor Statistics
 
+[View Live Dashboard](https://bls-dashboard1.streamlit.app/)
+
 ## Project Overview
 
 This dashboard displays monthly national employment
