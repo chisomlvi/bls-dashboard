@@ -1,0 +1,47 @@
+name: BLS Data Automation
+
+# Schedule automatic updates and allow manual execution
+on:
+  schedule:
+    - cron: "30 15 * * *"
+  workflow_dispatch:
+
+# Allow the workflow to update repository files
+permissions:
+  contents: write
+
+jobs:
+  automation:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Access the project repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Configure the Python environment
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Install data collection dependencies
+      - name: Install dependencies
+        run: pip install pandas requests
+
+      # Retrieve the latest BLS employment statistics
+      - name: Retrieve employment statistics
+        run: python bls_data.py
+
+      # Commit and push changes when data are updated
+      - name: Save employment dataset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/employment_data.csv
+          if git diff --cached --quiet; then
+            echo "No new data or revisions."
+          else
+            git commit -m "Refresh BLS employment statistics"
+            git push
+          fi
