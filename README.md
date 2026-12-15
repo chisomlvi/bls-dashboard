@@ -3,8 +3,8 @@
 ## Project Overview
 
 This dashboard displays monthly national employment
-trends using data published by the U.S. Bureau of Labor Statistics
-(BLS). The dashboard provides insights into employment,
+trends using data published by the U.S. Bureau of Labor Statistics.
+The dashboard provides insights into employment,
 unemployment, workforce participation, earnings, and working
 hours through customizable visualizations.
 
